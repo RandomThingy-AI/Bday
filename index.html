@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Sampada! 🎂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fce7f3 0%, #ffffff 50%, #fce7f3 100%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fbcfe8;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f9a8d4;
+    }
+
+    .screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.8s ease;
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Landing Page Styles */
+    .landing-page {
+      background: linear-gradient(135deg, #fce7f3 0%, #ffffff 50%, #fce7f3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-text {
+      position: absolute;
+      font-size: clamp(8rem, 20vw, 20rem);
+      font-family: 'Pacifico', cursive;
+      color: #ec4899;
+      opacity: 0.03;
+      white-space: nowrap;
+      animation: slide 20s linear infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes slide {
+      from { transform: translateX(-200px); }
+      to { transform: translateX(200px); }
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #fbbf24;
+      opacity: 0.3;
+      font-size: 24px;
+      pointer-events: none;
+      animation: sparkle 4s ease-out infinite;
+    }
+
+    @keyframes sparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1) rotate(180deg); opacity: 0.4; }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+
+    .floating-sparkle {
+      position: absolute;
+      color: #fde047;
+      opacity: 0.2;
+      font-size: 20px;
+      animation: float 15s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) translateX(0); }
+      to { transform: translateY(-100vh) translateX(100px); }
+    }
+
+    /* Cake Styles */
+    .cake-wrapper {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .cake-wrapper:hover {
+      transform: scale(1.1);
+    }
+
+    .cake-wrapper:active {
+      transform: scale(0.95);
+    }
+
+    .candle {
+      position: relative;
+      z-index: 20;
+    }
+
+    .candle-stick {
+      width: 12px;
+      height: 48px;
+      background: #fde047;
+      border-radius: 999px;
+      margin-bottom: -4px;
+      border-left: 2px solid #facc15;
+      border-right: 2px solid #facc15;
+      animation: flicker 1s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { height: 48px; }
+      to { height: 44px; }
+    }
+
+    .flame {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 40px;
+      background: #f97316;
+      border-radius: 50%;
+      filter: blur(4px);
+      box-shadow: 0 0 20px #f97316;
+      animation: flame 0.6s infinite alternate;
+    }
+
+    @keyframes flame {
+      from { transform: translateX(-50%) scale(1); opacity: 0.7; }
+      to { transform: translateX(-50%) scale(1.3); opacity: 1; }
+    }
+
+    .cake-top {
+      width: 160px;
+      height: 64px;
+      background: #f9a8d4;
+      border-radius: 24px 24px 0 0;
+      border-bottom: 4px solid #f472b6;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .cake-bottom {
+      width: 256px;
+      height: 112px;
+      background: #f472b6;
+      border-radius: 24px 24px 0 0;
+      position: relative;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .frosting {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      display: flex;
+    }
+
+    .drip {
+      flex: 1;
+      height: 24px;
+      background: #f9a8d4;
+      border-radius: 0 0 999px 999px;
+      margin: 0 1px;
+    }
+
+    .click-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: #ec4899;
+      font-weight: 900;
+      padding: 16px 40px;
+      border-radius: 999px;
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 30;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 1.125rem;
+      cursor: pointer;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, -65%); }
+    }
+
+    /* Balloon Transition Styles */
+    .balloon-page {
+      background: #fdf2f8;
+    }
+
+    .balloon {
+      position: absolute;
+      border-radius: 50% 50% 50% 50%;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      animation: floatUp 4s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-150vh) scale(1.2) rotate(45deg);
+      }
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 40px;
+      background: rgba(156, 163, 175, 0.4);
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      width: 20%;
+      height: 20%;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+    }
+
+    .transition-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-family: 'Pacifico', cursive;
+      color: #ec4899;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      z-index: 50;
+      animation: fadeIn 1s ease 1s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* Main Card Styles */
+    .main-card-page {
+      overflow-y: auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 100%);
+    }
+
+    .card-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 60px rgba(236, 72, 153, 0.2);
+      overflow: hidden;
+      animation: slideUp 1s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .card-header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+      to { text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6); }
+    }
+
+    .card-body {
+      padding: 3rem 2rem;
+    }
+
+    .message {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: #4a5568;
+      margin-bottom: 2rem;
+    }
+
+    .message p {
+      margin-bottom: 2rem;
+    }
+
+    .photo-section-title {
+      font-size: 1.5rem;
+      color: #ec4899;
+      margin: 2rem 0 1rem;
+      font-family: 'Dancing Script', cursive;
+      text-align: center;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #ec4899;
+      text-align: right;
+      margin-top: 3rem;
+    }
+
+    .signature i {
+      font-style: normal;
+      color: #fbbf24;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .photo-item {
+      aspect-ratio: 1;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .photo-item:hover {
+      transform: scale(1.05);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-item::after {
+      content: '✨';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 20px;
+      color: #fbbf24;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    }
+
+    .reopen-btn {
+      background: #ec4899;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 2rem auto;
+      display: block;
+    }
+
+    .reopen-btn:hover {
+      background: #db2777;
+      transform: scale(1.05);
+    }
+
+    /* Background stars */
+    .star {
+      position: fixed;
+      color: #fef9c3;
+      opacity: 0.3;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 0;
+      animation: starFloat 20s linear infinite;
+    }
+
+    @keyframes starFloat {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+      }
+      to {
+        transform: translateY(-100vh) rotate(360deg);
+      }
+    }
+
+    /* Audio controls */
+    .audio-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: white;
+      padding: 10px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 2px solid #ec4899;
+      transition: all 0.3s ease;
+    }
+
+    .audio-control:hover {
+      transform: scale(1.1);
+      background: #ec4899;
+      color: white;
+    }
+
+    /* Fonts */
+    .font-cursive {
+      font-family: 'Dancing Script', cursive;
+    }
+    .font-pacifico {
+      font-family: 'Pacifico', cursive;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Background Stars -->
+  <div id="stars-container"></div>
+
+  <!-- Audio Control -->
+  <div class="audio-control" id="audioControl" onclick="toggleAudio()">🔊</div>
+  
+  <!-- Hidden Audio Elements -->
+  <audio id="happyBirthdayAudio" loop>
+    <source src="happy-birthday.mp3" type="audio/mpeg">
+    <!-- Fallback if file doesn't exist -->
+  </audio>
+  <audio id="popAudio">
+    <source src="pop.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Screens -->
+  <div id="landing-screen" class="screen landing-page">
+    <div class="bg-text">HAPPY BIRTHDAY SAMPADA</div>
+    
+    <div style="position: relative; z-index: 10; text-align: center;">
+      <div style="margin-bottom: 3rem; animation: slideDown 0.8s ease-out">
+        <h2 style="font-size: clamp(2.5rem, 7vw, 4rem); font-family: 'Dancing Script', cursive; color: #ec4899; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Sampada!</h2>
+        <p style="color: #f472b6; font-weight: bold; letter-spacing: 0.5em; text-transform: uppercase; font-size: 0.875rem; margin-top: 1rem;">Someone left a gift here...</p>
+      </div>
+
+      <div class="cake-wrapper" id="cake-button">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <div class="candle">
+            <div class="candle-stick"></div>
+            <div class="flame"></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-bottom">
+            <div class="frosting">
+              <div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div>
+              <div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div>
+            </div>
+          </div>
+          <div class="click-button" id="click-button">CLICK ME</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="balloon-screen" class="screen balloon-page hidden">
+    <div class="transition-text">Get Ready...</div>
+  </div>
+
+  <div id="main-card-screen" class="screen main-card-page hidden">
+    <div class="card-container">
+      <div class="card-header">
+        <h1>Happy Birthday! 🎉</h1>
+        <p style="font-size: 1.5rem; opacity: 0.9;">Sampada Sapkota</p>
+      </div>
+      
+      <div class="card-body">
+        <div class="message">
+          <p>Dear Sampada,</p>
+          
+          <p>"You are a strong person which is undeniable after looking at how dedicatedly you are doing your internship and not only that the way you are managing the negativity in your life which is sort of against your will and choices and the way you move on from them is impressive."</p>
+          
+          <p>"I hope you accomplish all the dreams that you have even the ones you have told no one about. Your quiet determination and the way you keep pushing despite the odds is what will make every one of those dreams come true. Don't let anything stop you."</p>
+
+          <div class="photo-section-title">✨ Here are some photos you may have forgotten ✨</div>
+
+          <div class="photo-grid">
+            <div class="photo-item"><img src="photo1.jpg" alt="Sampada 1" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23fbcfe8%22/><text x=%2270%22 y=%22115%22 font-size=%2250%22 fill=%22%23ec4899%22>📸</text><text x=%2260%22 y=%22160%22 font-size=%2220%22 fill=%22%23ec4899%22>photo1</text></svg>'"></div>
+            <div class="photo-item"><img src="photo2.jpg" alt="Sampada 2" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23fbcfe8%22/><text x=%2270%22 y=%22115%22 font-size=%2250%22 fill=%22%23ec4899%22>📸</text><text x=%2260%22 y=%22160%22 font-size=%2220%22 fill=%22%23ec4899%22>photo2</text></svg>'"></div>
+            <div class="photo-item"><img src="photo3.jpg" alt="Sampada 3" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23fbcfe8%22/><text x=%2270%22 y=%22115%22 font-size=%2250%22 fill=%22%23ec4899%22>📸</text><text x=%2260%22 y=%22160%22 font-size=%2220%22 fill=%22%23ec4899%22>photo3</text></svg>'"></div>
+            <div class="photo-item"><img src="photo4.jpg" alt="Sampada 4" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23fbcfe8%22/><text x=%2270%22 y=%22115%22 font-size=%2250%22 fill=%22%23ec4899%22>📸</text><text x=%2260%22 y=%22160%22 font-size=%2220%22 fill=%22%23ec4899%22>photo4</text></svg>'"></div>
+            <div class="photo-item"><img src="photo5.jpg" alt="Sampada 5" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23fbcfe8%22/><text x=%2270%22 y=%22115%22 font-size=%2250%22 fill=%22%23ec4899%22>📸</text><text x=%2260%22 y=%22160%22 font-size=%2220%22 fill=%22%23ec4899%22>photo5</text></svg>'"></div>
+          </div>
+          
+          <div class="signature">
+            Cheers for your birthday <br>
+             <i>✨</i>
+          </div>
+        </div>
+        
+        <button class="reopen-btn" onclick="resetToLanding()">Open Again ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Audio handling
+    let audioEnabled = false;
+    const birthdayAudio = document.getElementById('happyBirthdayAudio');
+    const popAudio = document.getElementById('popAudio');
+    const audioControl = document.getElementById('audioControl');
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      if (audioEnabled) {
+        birthdayAudio.play().catch(() => {
+          // Auto-play was prevented
+          audioEnabled = false;
+          audioControl.innerHTML = '🔇';
+        });
+        audioControl.innerHTML = '🔊';
+      } else {
+        birthdayAudio.pause();
+        audioControl.innerHTML = '🔇';
+      }
+    }
+
+    function playPop() {
+      if (audioEnabled) {
+        popAudio.currentTime = 0;
+        popAudio.play().catch(() => {});
+      }
+    }
+
+    // Create background stars
+    function createStars() {
+      const container = document.getElementById('stars-container');
+      for (let i = 0; i < 20; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.innerHTML = '✦';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.fontSize = (15 + Math.random() * 30) + 'px';
+        star.style.animationDelay = Math.random() * 10 + 's';
+        star.style.animationDuration = (10 + Math.random() * 20) + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // Create floating sparkles on landing
+    function createSparkles() {
+      const landing = document.getElementById('landing-screen');
+      for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.innerHTML = '✦';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.animationDelay = Math.random() * 5 + 's';
+        sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+        landing.appendChild(sparkle);
+      }
+
+      // Floating sparkles
+      for (let i = 0; i < 8; i++) {
+        const float = document.createElement('div');
+        float.className = 'floating-sparkle';
+        float.innerHTML = '✦';
+        float.style.left = Math.random() * 100 + '%';
+        float.style.animationDelay = Math.random() * 10 + 's';
+        float.style.animationDuration = (10 + Math.random() * 10) + 's';
+        landing.appendChild(float);
+      }
+    }
+
+    // Create balloons for transition
+    function createBalloons() {
+      const balloonScreen = document.getElementById('balloon-screen');
+      balloonScreen.innerHTML = '<div class="transition-text">Get Ready...</div>';
+      
+      const colors = ['#f472b6', '#60a5fa', '#a78bfa', '#fbbf24', '#f87171', '#4ade80'];
+      
+      for (let i = 0; i < 40; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        const size = 60 + Math.random() * 40;
+        balloon.style.width = size + 'px';
+        balloon.style.height = (size * 1.2) + 'px';
+        balloon.style.left = Math.random() * 100 + '%';
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDelay = Math.random() * 1.5 + 's';
+        balloon.style.animationDuration = (3 + Math.random() * 2) + 's';
+        balloon.style.zIndex = Math.floor(Math.random() * 10);
+        balloonScreen.appendChild(balloon);
+      }
+    }
+
+    // Confetti function
+    function createConfetti() {
+      playPop(); // Play pop sound when clicking cake
+      
+      for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.backgroundColor = ['#ec4899', '#f472b6', '#fbcfe8', '#ffffff'][Math.floor(Math.random() * 4)];
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.borderRadius = '50%';
+        confetti.style.zIndex = '9999';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.animation = `fall ${1 + Math.random() * 2}s linear forwards`;
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    // Add keyframe for confetti
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+        }
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Screen management
+    const screens = {
+      landing: document.getElementById('landing-screen'),
+      balloon: document.getElementById('balloon-screen'),
+      main: document.getElementById('main-card-screen')
+    };
+
+    function showScreen(screenName) {
+      Object.keys(screens).forEach(key => {
+        screens[key].classList.add('hidden');
+      });
+      screens[screenName].classList.remove('hidden');
+      
+      if (screenName === 'balloon') {
+        createBalloons();
+        setTimeout(() => showScreen('main'), 4000);
+      }
+      
+      // Start playing birthday song when reaching main card
+      if (screenName === 'main' && audioEnabled) {
+        birthdayAudio.play().catch(() => {});
+      }
+    }
+
+    function startTransition() {
+      createConfetti();
+      showScreen('balloon');
+    }
+
+    function resetToLanding() {
+      showScreen('landing');
+      if (audioEnabled) {
+        birthdayAudio.pause();
+        birthdayAudio.currentTime = 0;
+      }
+    }
+
+    // Event listeners
+    document.getElementById('cake-button').addEventListener('click', startTransition);
+    document.getElementById('click-button').addEventListener('click', startTransition);
+
+    // Try to auto-play audio (may be blocked by browser)
+    document.addEventListener('click', function initAudio() {
+      if (!audioEnabled) {
+        // Just enable, don't play automatically
+        audioEnabled = true;
+        audioControl.innerHTML = '🔊';
+      }
+    }, { once: true });
+
+    // Initialize
+    createStars();
+    createSparkles();
+    showScreen('landing');
+  </script>
+</body>
+</html>
